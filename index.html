@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>💻 MatchaOS — 2027 Liquid Glass Life & Business OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Default Ceremonial Matcha Theme */
+      --bg-base: #F4F6F0;
+      --blob-1: rgba(122, 158, 84, 0.34);
+      --blob-2: rgba(163, 177, 138, 0.38);
+      --blob-3: rgba(79, 119, 45, 0.22);
+      --accent-primary: #3F6623;
+      --accent-secondary: #6B9046;
+      --accent-soft: rgba(79, 119, 45, 0.12);
+      --accent-border: rgba(79, 119, 45, 0.28);
+      --ink-primary: #182315;
+      --ink-secondary: #485843;
+      --ink-muted: #73846D;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 12px 36px -8px rgba(34, 54, 24, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Dynamic Category Themes */
+    body[data-theme="overview"] {
+      --bg-base: #F3F6EF;
+      --blob-1: rgba(116, 156, 78, 0.34);
+      --blob-2: rgba(174, 194, 148, 0.40);
+      --blob-3: rgba(79, 119, 45, 0.22);
+      --accent-primary: #3E6622;
+      --accent-secondary: #6C9347;
+      --accent-soft: rgba(79, 119, 45, 0.12);
+      --accent-border: rgba(79, 119, 45, 0.28);
+    }
+
+    body[data-theme="business"] {
+      /* Roasted Hojicha & Ceremonial Matcha */
+      --bg-base: #F6F5EE;
+      --blob-1: rgba(152, 134, 78, 0.30);
+      --blob-2: rgba(122, 158, 84, 0.32);
+      --blob-3: rgba(182, 148, 86, 0.22);
+      --accent-primary: #5D6B24;
+      --accent-secondary: #8C7A3E;
+      --accent-soft: rgba(140, 122, 62, 0.13);
+      --accent-border: rgba(140, 122, 62, 0.30);
+    }
+
+    body[data-theme="life"] {
+      /* Fresh Sencha Mist */
+      --bg-base: #F1F6F2;
+      --blob-1: rgba(94, 152, 114, 0.32);
+      --blob-2: rgba(154, 189, 156, 0.38);
+      --blob-3: rgba(68, 124, 88, 0.20);
+      --accent-primary: #2F6B48;
+      --accent-secondary: #56916E;
+      --accent-soft: rgba(47, 107, 72, 0.12);
+      --accent-border: rgba(47, 107, 72, 0.28);
+    }
+
+    body[data-theme="youtube"] {
+      /* Genmaicha Warm Sage-Gold */
+      --bg-base: #F6F6EE;
+      --blob-1: rgba(132, 160, 82, 0.34);
+      --blob-2: rgba(196, 178, 112, 0.32);
+      --blob-3: rgba(92, 128, 56, 0.22);
+      --accent-primary: #4C6E27;
+      --accent-secondary: #9A883C;
+      --accent-soft: rgba(154, 136, 60, 0.13);
+      --accent-border: rgba(154, 136, 60, 0.30);
+    }
+
+    body[data-theme="cove"] {
+      /* Sakura-Matcha Velvet Mist */
+      --bg-base: #F6F4F2;
+      --blob-1: rgba(142, 166, 124, 0.32);
+      --blob-2: rgba(198, 162, 168, 0.28);
+      --blob-3: rgba(114, 146, 102, 0.22);
+      --accent-primary: #4A6844;
+      --accent-secondary: #9C6E78;
+      --accent-soft: rgba(156, 110, 120, 0.12);
+      --accent-border: rgba(156, 110, 120, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Ambient Flowing Liquid Mesh Background */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      filter: blur(65px);
+      transition: background 1s ease;
+      animation: liquidMorph 18s ease-in-out infinite alternate;
+      will-change: transform, border-radius;
+    }
+
+    .blob-one {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -12%;
+      left: -8%;
+      background: var(--blob-1);
+    }
+
+    .blob-two {
+      width: 48vw;
+      height: 48vw;
+      max-width: 640px;
+      max-height: 640px;
+      bottom: -14%;
+      right: -6%;
+      background: var(--blob-2);
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .blob-three {
+      width: 38vw;
+      height: 38vw;
+      max-width: 500px;
+      max-height: 500px;
+      top: 36%;
+      left: 42%;
+      background: var(--blob-3);
+      animation-delay: -11s;
+      animation-duration: 25s;
+    }
+
+    @keyframes liquidMorph {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      }
+      50% {
+        transform: translate3d(3%, -4%, 0) scale(1.06) rotate(12deg);
+        border-radius: 62% 38% 46% 54% / 60% 38% 62% 40%;
+      }
+      100% {
+        transform: translate3d(-3%, 4%, 0) scale(0.96) rotate(-10deg);
+        border-radius: 38% 62% 55% 45% / 38% 60% 40% 62%;
+      }
+    }
+
+    /* Liquid Glass Surfaces */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 26px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.5s ease, background 0.5s ease;
+    }
+
+    .glass-panel-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px -10px rgba(34, 54, 24, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(79, 119, 45, 0.18);
+      border-radius: 16px;
+      color: var(--ink-primary);
+      transition: all 0.25s ease;
+      outline: none;
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .btn-matcha {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #FFFFFF;
+      border-radius: 16px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px -4px rgba(62, 102, 34, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .btn-matcha:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 12px 24px -4px rgba(62, 102, 34, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-matcha:active {
+      transform: scale(0.97);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--ink-primary);
+      border-radius: 16px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(24, 35, 21, 0.05);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass:active {
+      transform: scale(0.97);
+    }
+
+    /* Graphic Habit Tile */
+    .habit-tile {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 22px;
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .habit-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .habit-tile.completed {
+      border-color: transparent;
+      box-shadow: 0 12px 26px -6px rgba(62, 102, 34, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .habit-tile.completed::before {
+      opacity: 1;
+    }
+
+    .habit-tile.completed .habit-text {
+      color: #FFFFFF;
+    }
+
+    .habit-tile.completed .habit-sub {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .habit-tile.completed .habit-icon-wrap {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Nav Active State */
+    .nav-tab {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--ink-secondary);
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -4px rgba(62, 102, 34, 0.36);
+    }
+
+    /* Smooth Tab Entrance */
+    .tab-view {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(79, 119, 45, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Voice Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(156, 110, 120, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(156, 110, 120, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(156, 110, 120, 0); }
+    }
+    .recording-pulse {
+      animation: pulseRing 1.6s infinite;
+    }
+  </style>
+</head>
+<body data-theme="overview">
+
+  <!-- Flowing Liquid Glass Ambient Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob blob-one"></div>
+    <div class="liquid-blob blob-two"></div>
+    <div class="liquid-blob blob-three"></div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed top-5 right-5 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="glass-panel px-4 py-3 flex items-center gap-3 shadow-lg border border-white/80 bg-white/85">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-[#3F6623]"></span>
+      <span id="toast-msg" class="text-sm font-medium text-[#182315]">Saved</span>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 lg:pb-10">
+
+    <!-- Top Floating Header with Custom MatchaOS SVG Wordmark Logo -->
+    <header class="glass-panel px-4 sm:px-6 py-3.5 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('overview')">
+        <!-- Custom SVG Liquid Matcha Drop + Leaf Logo -->
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3C16 3 6.5 13.4 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.4 16 3 16 3Z" fill="rgba(255,255,255,0.24)" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 21.5C13.5 18 17.5 15.8 21.5 15.5C20.8 19.8 17.8 23.2 13.5 23.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12.5" cy="14" r="1.3" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-xl tracking-tight" style="color: var(--ink-primary);">Matcha<span style="color: var(--accent-primary);">OS</span></span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">2027 EDITION</span>
+          </div>
+          <p class="text-xs" style="color: var(--ink-muted);">Flow, Focus &amp; Sovereign Growth</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Pills -->
+      <nav class="hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/45 border border-white/70">
+        <button type="button" onclick="switchTab('overview')" data-nav="overview" class="nav-tab active px-4 py-2 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          Command Center
+        </button>
+        <button type="button" onclick="switchTab('business')" data-nav="business" class="nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+          Food Business
+        </button>
+        <button type="button" onclick="switchTab('life')" data-nav="life" class="nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Life &amp; Habits
+        </button>
+        <button type="button" onclick="switchTab('youtube')" data-nav="youtube" class="nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Study YouTube
+        </button>
+        <button type="button" onclick="switchTab('cove')" data-nav="cove" class="nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          The Cove
+        </button>
+      </nav>
+
+      <!-- Utility Controls: Backup & Date -->
+      <div class="flex items-center gap-2">
+        <span id="header-date-pill" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-white/55 border border-white/80" style="color: var(--ink-secondary);">
+          <span class="w-2 h-2 rounded-full" style="background: var(--accent-primary);"></span>
+          <span id="current-date-label">Today</span>
+        </span>
+        <button type="button" onclick="openBackupModal()" title="Backup, Export or Reset Data" class="btn-glass p-2.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg>
+          <span class="hidden sm:inline">Sync / Backup</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: COMMAND CENTER (MAIN DASHBOARD)                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-overview" class="tab-view space-y-6">
+
+      <!-- Hero Banner: 2027 Consistency Shield & Progress Ring -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 glass-panel p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style="background: var(--accent-soft); color: var(--accent-primary);">
+                <span>2027 Anti-Slump Protocol Active</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Welcome back to your flow, Founder &amp; Creator.
+              </h1>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                Built so June–November never breaks your streak again. Tap any graphic habit below to log today in one touch—everything syncs automatically across your trackers.
+              </p>
+            </div>
+
+            <!-- Circular SVG 2027 Mastery Gauge -->
+            <div class="flex items-center gap-4 self-start sm:self-center shrink-0 bg-white/50 p-4 rounded-3xl border border-white/80">
+              <div class="relative w-24 h-24 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="rgba(79,119,45,0.14)" stroke-width="10" fill="none" />
+                  <circle id="overview-progress-ring" cx="50" cy="50" r="40" stroke="var(--accent-primary)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1);" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="overview-ring-pct" class="text-lg font-extrabold">0%</span>
+                  <span class="text-[10px] font-medium" style="color: var(--ink-muted);">TODAY</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">2027 Momentum</div>
+                <div id="overview-habit-fraction" class="text-lg font-bold">0 / 6 Done</div>
+                <button type="button" onclick="activateLowEnergyMode()" class="text-xs font-semibold px-2.5 py-1 rounded-lg transition hover:opacity-80 cursor-pointer" style="background: var(--accent-soft); color: var(--accent-primary);">
+                  Tired School Day Mode
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12-Month 2027 Consistency Shield Bar (Highlighting Jun-Nov Protection) -->
+          <div class="mt-6 pt-5 border-t border-white/60">
+            <div class="flex items-center justify-between text-xs mb-2.5">
+              <span class="font-semibold" style="color: var(--ink-secondary);">2027 Monthly Consistency Roadmap (Click a month to cycle status)</span>
+              <span class="font-medium" style="color: var(--accent-primary);">Target: 12/12 Steady Months</span>
+            </div>
+            <div id="yearly-months-strip" class="grid grid-cols-6 sm:grid-cols-12 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Quick Capture Card (Zero-Friction Input) -->
+        <div class="lg:col-span-4 glass-panel p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-base">Instant Quick-Capture</h2>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/60" style="color: var(--ink-muted);">10-Sec Entry</span>
+            </div>
+            <p class="text-xs mb-4" style="color: var(--ink-secondary);">Too tired to open full tabs? Drop a task, business expense, or quick note straight into your system.</p>
+
+            <form onsubmit="handleQuickCapture(event)" class="space-y-3">
+              <select id="qc-type" class="glass-input w-full px-3.5 py-2.5 text-sm font-medium">
+                <option value="todo">Today's To-Do Item</option>
+                <option value="biz-expense">Food Business Expense (₱)</option>
+                <option value="biz-income">Food Business Sale / Income (₱)</option>
+                <option value="personal-expense">Personal Spending (₱)</option>
+                <option value="video-idea">Study YouTube Video Idea</option>
+              </select>
+              <input id="qc-text" type="text" required placeholder="e.g., Buy matcha powder & cups..." class="glass-input w-full px-3.5 py-2.5 text-sm" />
+              <div id="qc-amount-wrap" class="hidden">
+                <input id="qc-amount" type="number" step="0.01" min="0" placeholder="Amount in ₱ (e.g., 350)" class="glass-input w-full px-3.5 py-2.5 text-sm" />
+              </div>
+              <button type="submit" class="btn-matcha w-full py-2.5 text-sm flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                Save to MatchaOS
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONE-TAP GRAPHIC HABIT BUTTONS (Synced Live with Life & Habits Tab) -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold">Daily Graphic Habit Toggles</h2>
+            <p class="text-xs" style="color: var(--ink-secondary);">Tap any card below to complete it for today. Automatically syncs with your Life &amp; Habits tracker.</p>
+          </div>
+          <button type="button" onclick="switchTab('life')" class="btn-glass px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5">
+            <span>Manage All Habits</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div id="dashboard-habit-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+      </div>
+
+      <!-- 4 Executive KPI Snapshot Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="switchTab('business')" class="glass-panel glass-panel-hover p-5 cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Business Net Income</span>
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+          </div>
+          <div id="kpi-net-income" class="text-2xl font-extrabold">₱0.00</div>
+          <div id="kpi-profit-margin" class="text-xs mt-1 font-medium" style="color: var(--accent-primary);">0% profit margin</div>
+        </div>
+
+        <div onclick="switchTab('life')" class="glass-panel glass-panel-hover p-5 cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Personal Balance</span>
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+          </div>
+          <div id="kpi-personal-bal" class="text-2xl font-extrabold">₱0.00</div>
+          <div id="kpi-personal-sub" class="text-xs mt-1 font-medium" style="color: var(--ink-secondary);">Tracked clearly</div>
+        </div>
+
+        <div onclick="switchTab('youtube')" class="glass-panel glass-panel-hover p-5 cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">YouTube Pipeline</span>
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+          </div>
+          <div id="kpi-yt-count" class="text-2xl font-extrabold">0 Videos</div>
+          <div id="kpi-yt-posted" class="text-xs mt-1 font-medium" style="color: var(--accent-primary);">0 posted in 2027</div>
+        </div>
+
+        <div onclick="switchTab('cove')" class="glass-panel glass-panel-hover p-5 cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">The Cove Sanctuary</span>
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+          </div>
+          <div id="kpi-cove-count" class="text-2xl font-extrabold">0 Memories</div>
+          <div class="text-xs mt-1 font-medium" style="color: var(--ink-secondary);">Self-worth &amp; voice notes</div>
+        </div>
+      </div>
+
+      <!-- Bottom Split: Today's Priority Schedule & Smart Growth Coach -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-panel p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-base">Today's Integrated Focus &amp; To-Do List</h3>
+              <p class="text-xs" style="color: var(--ink-secondary);">Synced with your Monthly Calendar &amp; iPad Export</p>
+            </div>
+            <button type="button" onclick="switchTab('life')" class="btn-glass px-3 py-1.5 text-xs font-semibold">Open Calendar</button>
+          </div>
+          <div id="overview-today-tasks" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-panel p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-primary);"></span>
+              <h3 class="font-bold text-base">Executive Clarity Insights</h3>
+            </div>
+            <div id="overview-smart-insights" class="space-y-3 text-sm"></div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/60 flex items-center justify-between text-xs" style="color: var(--ink-muted);">
+            <span>Auto-saved locally on your device</span>
+            <span class="font-semibold" style="color: var(--accent-primary);">MatchaOS Core v2.7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: FOOD BUSINESS STUDIO (GOAL 1)                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-business" class="tab-view hidden space-y-6">
+
+      <!-- Business Header & KPIs -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">Goal 01 • Food Venture Studio</span>
+            <h2 class="text-2xl font-extrabold mt-2">Profitability, Trend Analysis &amp; Operations</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">Track every ingredient, packaging batch, and sale clearly—see your real net profit and weekly execution schedule.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="biz-venture-name" type="text" placeholder="Your Food Business Name..." onchange="saveBizName(this.value)" class="glass-input px-3.5 py-2 text-sm font-semibold" title="Edit your food business name" />
+          </div>
+        </div>
+
+        <!-- 4 Business Financial Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <div class="text-xs font-semibold" style="color: var(--ink-muted);">Total Revenue</div>
+            <div id="biz-total-rev" class="text-xl sm:text-2xl font-extrabold mt-1 text-[#2E5A1C]">₱0.00</div>
+          </div>
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <div class="text-xs font-semibold" style="color: var(--ink-muted);">Total Expenses</div>
+            <div id="biz-total-exp" class="text-xl sm:text-2xl font-extrabold mt-1 text-[#8F5338]">₱0.00</div>
+          </div>
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <div class="text-xs font-semibold" style="color: var(--ink-muted);">Net Income</div>
+            <div id="biz-net-inc" class="text-xl sm:text-2xl font-extrabold mt-1">₱0.00</div>
+          </div>
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <div class="text-xs font-semibold" style="color: var(--ink-muted);">Net Profit Margin</div>
+            <div id="biz-margin-pct" class="text-xl sm:text-2xl font-extrabold mt-1" style="color: var(--accent-primary);">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Charts + Smart Business Advisor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Monthly Revenue vs Expenses Trend Chart (SVG) -->
+        <div class="lg:col-span-8 glass-panel p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-base">2027 Monthly Revenue, Expenses &amp; Net Trend</h3>
+              <p class="text-xs" style="color: var(--ink-secondary);">Visual comparison across months so you spot profitable menus and cost spikes immediately</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-semibold">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#4F772D]"></span>Revenue</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#C58F65]"></span>Expenses</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#1B2618]"></span>Net Income</span>
+            </div>
+          </div>
+          <div id="biz-chart-container" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Expense Breakdown & Smart Scaling Advice -->
+        <div class="lg:col-span-4 glass-panel p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="font-bold text-base mb-1">Where Business Money Goes</h3>
+            <p class="text-xs mb-4" style="color: var(--ink-secondary);">Expense distribution by category</p>
+            <div id="biz-expense-bars" class="space-y-3"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-white/80" style="background: var(--accent-soft);">
+            <div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent-primary);">Growth &amp; Margin Diagnosis</div>
+            <div id="biz-advisor-text" class="text-xs leading-relaxed" style="color: var(--ink-primary);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Transaction Logger + Ledger Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 glass-panel p-6">
+          <h3 class="font-bold text-base mb-1">Log Business Transaction</h3>
+          <p class="text-xs mb-4" style="color: var(--ink-secondary);">Type exact items bought or sold for crystal-clear bookkeeping.</p>
+          <form onsubmit="addBusinessEntry(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="biz-type" class="glass-input px-3 py-2.5 text-sm font-semibold">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Revenue / Sale (+)</option>
+              </select>
+              <select id="biz-category" class="glass-input px-3 py-2.5 text-sm">
+                <option value="Ingredients">Ingredients</option>
+                <option value="Packaging">Packaging &amp; Labels</option>
+                <option value="Equipment">Tools &amp; Equipment</option>
+                <option value="Marketing">Promo &amp; Delivery</option>
+                <option value="Product Sales">Product Sales</option>
+                <option value="Pre-orders">Pre-order Batch</option>
+              </select>
+            </div>
+            <input id="biz-item" type="text" required placeholder="What did you buy or sell? (e.g. Matcha tin + oat milk)" class="glass-input w-full px-3.5 py-2.5 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="biz-amount" type="number" step="0.01" min="0.01" required placeholder="Amount (₱)" class="glass-input px-3.5 py-2.5 text-sm" />
+              <input id="biz-date" type="date" required class="glass-input px-3.5 py-2.5 text-sm" />
+            </div>
+            <button type="submit" class="btn-matcha w-full py-2.5 text-sm">Add to Business Ledger</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-8 glass-panel p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-bold text-base">Business Income &amp; Expense Ledger</h3>
+            <select id="biz-filter-type" onchange="renderBusiness()" class="glass-input px-3 py-1.5 text-xs font-semibold">
+              <option value="all">All Transactions</option>
+              <option value="income">Revenue Only</option>
+              <option value="expense">Expenses Only</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto max-h-80">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/70 text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">
+                  <th class="py-2.5 px-3">Date</th>
+                  <th class="py-2.5 px-3">Item Description</th>
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3 text-right">Amount</th>
+                  <th class="py-2.5 px-2"></th>
+                </tr>
+              </thead>
+              <tbody id="biz-ledger-body" class="text-sm divide-y divide-white/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Business Operations & Talking Schedule -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-base">Weekly Business Operations &amp; Client Schedule</h3>
+            <p class="text-xs" style="color: var(--ink-secondary);">Dedicated time blocks so school stays protected while your food business runs like clockwork</p>
+          </div>
+          <button type="button" onclick="openBizBlockModal()" class="btn-glass px-3.5 py-2 text-xs font-semibold">+ Add Business Block</button>
+        </div>
+        <div id="biz-schedule-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LIFE, CALENDAR & HABITS OS (GOAL 2)                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-life" class="tab-view hidden space-y-6">
+
+      <!-- Curated Student-Entrepreneur-YouTuber Habit Architect -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">Goal 02 • Habit &amp; Routine Architecture</span>
+            <h2 class="text-2xl font-extrabold mt-2">Curated Habits for Student Founders &amp; Creators</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">Designed specifically for your life—balanced so you build momentum without burning out after school. Synced live with Command Center.</p>
+          </div>
+          <form onsubmit="addCustomHabit(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="new-habit-title" type="text" required placeholder="New custom habit..." class="glass-input px-3.5 py-2 text-sm" />
+            <select id="new-habit-cat" class="glass-input px-3 py-2 text-sm">
+              <option value="Academic">Academic</option>
+              <option value="Business">Business</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Wellness">Wellness</option>
+            </select>
+            <button type="submit" class="btn-matcha px-4 py-2 text-sm whitespace-nowrap">+ Add Habit</button>
+          </form>
+        </div>
+
+        <div id="life-habits-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Interactive Monthly Calendar + Integrated To-Do List + iPad .ics Export -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-panel p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeCalMonth(-1)" class="btn-glass p-2 rounded-xl" aria-label="Previous Month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h3 id="cal-month-title" class="font-extrabold text-lg min-w-[160px] text-center">January 2027</h3>
+              <button type="button" onclick="changeCalMonth(1)" class="btn-glass p-2 rounded-xl" aria-label="Next Month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+            <button type="button" onclick="exportICS()" class="btn-matcha px-3.5 py-2 text-xs flex items-center gap-1.5" title="Download .ics file to sync with Apple Calendar on iPad">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+              Sync to iPad Calendar (.ics)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--ink-muted);">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <!-- Selected Date Planner & Integrated To-Do List -->
+        <div class="lg:col-span-5 glass-panel p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">Selected Day Schedule</span>
+                <h3 id="selected-date-heading" class="text-lg font-extrabold">2027-01-01</h3>
+              </div>
+              <span id="selected-day-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/60">0 items</span>
+            </div>
+
+            <form onsubmit="addCalendarTask(event)" class="space-y-2.5 mb-4">
+              <input id="cal-task-title" type="text" required placeholder="Add event or to-do for this day..." class="glass-input w-full px-3.5 py-2.5 text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="cal-task-cat" class="glass-input px-3 py-2 text-xs font-semibold">
+                  <option value="School">School / Study</option>
+                  <option value="Business">Food Business</option>
+                  <option value="YouTube">YouTube Studio</option>
+                  <option value="Personal">Personal &amp; Family</option>
+                </select>
+                <input id="cal-task-time" type="time" value="16:00" class="glass-input px-3 py-2 text-xs" />
+              </div>
+              <button type="submit" class="btn-matcha w-full py-2 text-xs font-bold">+ Add to Planner &amp; To-Do</button>
+            </form>
+
+            <div id="selected-date-tasks" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crystal-Clear Personal Budget Tracker (Separate from Business) -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold">Straightforward Personal Money Tracker</h3>
+            <p class="text-xs" style="color: var(--ink-secondary);">No confusing jargon. Type exactly what you bought or received and see where every peso went.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs font-bold">
+            <span class="px-3.5 py-2 rounded-xl bg-white/65 border border-white">Allowance / In: <span id="pers-in-total" class="text-[#2E5A1C]">₱0.00</span></span>
+            <span class="px-3.5 py-2 rounded-xl bg-white/65 border border-white">Spent / Out: <span id="pers-out-total" class="text-[#8F5338]">₱0.00</span></span>
+            <span class="px-3.5 py-2 rounded-xl bg-white/65 border border-white">Remaining: <span id="pers-rem-total" style="color: var(--accent-primary);">₱0.00</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form onsubmit="addPersonalEntry(event)" class="lg:col-span-4 space-y-3 bg-white/45 p-4 rounded-2xl border border-white/75">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="pers-type" class="glass-input px-3 py-2 text-sm font-semibold">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income / Allowance (+)</option>
+              </select>
+              <select id="pers-cat" class="glass-input px-3 py-2 text-sm">
+                <option value="Food & Matcha">Food &amp; Matcha</option>
+                <option value="School & Supplies">School &amp; Supplies</option>
+                <option value="Transport">Transport</option>
+                <option value="Savings Goal">Savings Goal</option>
+                <option value="Allowance / Gift">Allowance / Gift</option>
+                <option value="Self-Care & Hobbies">Self-Care &amp; Hobbies</option>
+              </select>
+            </div>
+            <input id="pers-item" type="text" required placeholder="What did you buy or receive?" class="glass-input w-full px-3.5 py-2 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="pers-amount" type="number" step="0.01" min="0.01" required placeholder="Amount (₱)" class="glass-input px-3.5 py-2 text-sm" />
+              <input id="pers-date" type="date" required class="glass-input px-3.5 py-2 text-sm" />
+            </div>
+            <button type="submit" class="btn-matcha w-full py-2.5 text-sm">Record Personal Entry</button>
+          </form>
+
+          <div class="lg:col-span-4 bg-white/45 p-4 rounded-2xl border border-white/75">
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--ink-muted);">Where Your Money Went</h4>
+            <div id="pers-breakdown-bars" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white/45 p-4 rounded-2xl border border-white/75 max-h-72 overflow-y-auto">
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--ink-muted);">Recent Personal Entries</h4>
+            <div id="pers-entries-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: STUDY YOUTUBE STUDIO (GOAL 3)                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-youtube" class="tab-view hidden space-y-6">
+
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">Goal 03 • Study YouTube Studio</span>
+            <h2 class="text-2xl font-extrabold mt-2">Video Pipeline, Scripts &amp; Thumbnail Vault</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">Keep scripts, thumbnail visuals, and descriptions in one place. Tick the checkmark when uploaded to archive it into Finished &amp; Posted.</p>
+          </div>
+          <button type="button" onclick="openNewVideoModal()" class="btn-matcha px-4 py-2.5 text-sm flex items-center gap-2 self-start">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            New Video Project
+          </button>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/60">
+          <button type="button" onclick="setYtFilter('all')" data-yt-filter="all" class="yt-filter-btn btn-matcha px-3.5 py-1.5 text-xs">All Projects</button>
+          <button type="button" onclick="setYtFilter('Draft / Planning')" data-yt-filter="Draft / Planning" class="yt-filter-btn btn-glass px-3.5 py-1.5 text-xs">Draft / Planning</button>
+          <button type="button" onclick="setYtFilter('Processing / Editing')" data-yt-filter="Processing / Editing" class="yt-filter-btn btn-glass px-3.5 py-1.5 text-xs">Processing / Editing</button>
+          <button type="button" onclick="setYtFilter('Pending Upload')" data-yt-filter="Pending Upload" class="yt-filter-btn btn-glass px-3.5 py-1.5 text-xs">Pending Upload</button>
+          <button type="button" onclick="setYtFilter('Finished & Posted')" data-yt-filter="Finished & Posted" class="yt-filter-btn btn-glass px-3.5 py-1.5 text-xs">Finished &amp; Posted</button>
+        </div>
+      </div>
+
+      <!-- Active Pipeline Cards -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider mb-3 px-1" style="color: var(--ink-secondary);">In-Progress Video Queue</h3>
+        <div id="yt-active-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Finished & Posted Showcase Section -->
+      <div class="glass-panel p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white" style="background: var(--accent-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-base">Finished &amp; Posted Showcase</h3>
+              <p class="text-xs" style="color: var(--ink-secondary);">Every video you ticked off as published in 2027</p>
+            </div>
+          </div>
+          <span id="yt-posted-badge" class="text-xs font-bold px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">0 Published</span>
+        </div>
+        <div id="yt-posted-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: THE COVE — SELF-WORTH, VOICE VENT & PHOTO ALBUMS (GOAL 4)      -->
+    <!-- ===================================================================== -->
+    <section id="tab-cove" class="tab-view hidden space-y-6">
+
+      <!-- Principles & Self-Respect Anchor -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">Goal 04 • Sovereign Goodness &amp; Self-Love</span>
+            <h2 class="text-2xl font-extrabold mt-2">The Cove: My Principles, Worth &amp; Cherished Circle</h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">Being a good child and a kind human never requires sacrificing your self-respect. Edit your personal anchors anytime.</p>
+          </div>
+          <button type="button" onclick="savePrinciples()" class="btn-matcha px-4 py-2 text-xs self-start">Save My Principles</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">01. My Non-Negotiable Worth</label>
+            <textarea id="principle-worth" rows="4" class="glass-input w-full p-3 text-xs leading-relaxed" placeholder="Write what you deserve and will never compromise..."></textarea>
+          </div>
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-secondary);">02. Anti-People-Pleasing Check</label>
+            <textarea id="principle-boundary" rows="4" class="glass-input w-full p-3 text-xs leading-relaxed" placeholder="How to spot when you're becoming a doormat and how to say no gracefully..."></textarea>
+          </div>
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">03. Family &amp; People I Cherish</label>
+            <textarea id="principle-cherish" rows="4" class="glass-input w-full p-3 text-xs leading-relaxed" placeholder="How I show up with love for my parents while honoring my own peace..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice-Enabled & Typed Venting Sanctuary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-base">Safe Venting Sanctuary</h3>
+            <button id="voice-btn" type="button" onclick="toggleVoiceVent()" class="btn-glass px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5">
+              <span id="voice-dot" class="w-2 h-2 rounded-full bg-[#9C6E78]"></span>
+              <span id="voice-btn-label">Voice Dictate</span>
+            </button>
+          </div>
+          <p class="text-xs mb-4" style="color: var(--ink-secondary);">Let everything out—speak aloud using your microphone or type freely. No judgment, completely private on your device.</p>
+
+          <form onsubmit="saveVentEntry(event)" class="space-y-3">
+            <div class="flex gap-2">
+              <select id="vent-mood" class="glass-input px-3 py-2 text-xs font-semibold flex-1">
+                <option value="Needing Release">Needing Release</option>
+                <option value="Grateful & Grounded">Grateful &amp; Grounded</option>
+                <option value="Overwhelmed from School">Overwhelmed from School</option>
+                <option value="Proud of Myself">Proud of Myself</option>
+              </select>
+            </div>
+            <textarea id="vent-text" rows="5" required placeholder="Speak or type what's on your heart right now..." class="glass-input w-full p-3.5 text-sm leading-relaxed"></textarea>
+            <button type="submit" class="btn-matcha w-full py-2.5 text-sm">Save Reflection to The Cove</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel p-6">
+          <h3 class="font-bold text-base mb-1">Private Reflection Archive</h3>
+          <p class="text-xs mb-4" style="color: var(--ink-secondary);">Your past check-ins, breakthroughs, and emotional releases</p>
+          <div id="vent-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- The Cove Digital Photo Albums -->
+      <div class="glass-panel p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-xl font-extrabold">The Cove — Digital Story &amp; Photo Albums</h3>
+            <p class="text-xs" style="color: var(--ink-secondary);">Curate your Motivation Album, Loved Ones Album, and 2027 Milestones with captions and short stories.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openNewMemoryModal()" class="btn-matcha px-4 py-2 text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Add Photo &amp; Story
+            </button>
+          </div>
+        </div>
+
+        <!-- Album Filter Tabs -->
+        <div id="album-tabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Photo Story Cards Grid -->
+        <div id="cove-albums-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Mobile / iPad Bottom Floating Glass Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-40 glass-panel px-2 py-2 flex items-center justify-around shadow-xl border border-white/85 bg-white/80">
+    <button type="button" onclick="switchTab('overview')" data-nav="overview" class="nav-tab active flex-1 py-2 px-1 flex flex-col items-center gap-1 text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" onclick="switchTab('business')" data-nav="business" class="nav-tab flex-1 py-2 px-1 flex flex-col items-center gap-1 text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+      <span>Business</span>
+    </button>
+    <button type="button" onclick="switchTab('life')" data-nav="life" class="nav-tab flex-1 py-2 px-1 flex flex-col items-center gap-1 text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Planner</span>
+    </button>
+    <button type="button" onclick="switchTab('youtube')" data-nav="youtube" class="nav-tab flex-1 py-2 px-1 flex flex-col items-center gap-1 text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>YouTube</span>
+    </button>
+    <button type="button" onclick="switchTab('cove')" data-nav="cove" class="nav-tab flex-1 py-2 px-1 flex flex-col items-center gap-1 text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>The Cove</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: YOUTUBE VIDEO ASSET WORKSPACE (SCRIPT, THUMBNAIL, SEO)       -->
+  <!-- ===================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+    <div class="glass-panel bg-white/90 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-black/5 pb-3">
+        <h3 id="video-modal-heading" class="text-lg font-extrabold">Video Production Workspace</h3>
+        <button type="button" onclick="closeVideoModal()" class="btn-glass p-2 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="saveVideoProject(event)" class="space-y-4">
+        <input type="hidden" id="vid-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">Video Title</label>
+            <input id="vid-title" type="text" required placeholder="e.g., 4:30 AM Study With Me + Matcha Business Prep" class="glass-input w-full px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Pipeline Stage</label>
+            <select id="vid-status" class="glass-input w-full px-3 py-2 text-sm font-semibold">
+              <option value="Draft / Planning">Draft / Planning</option>
+              <option value="Processing / Editing">Processing / Editing</option>
+              <option value="Pending Upload">Pending Upload</option>
+              <option value="Finished & Posted">Finished &amp; Posted</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Thumbnail Upload & Concept -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white/60 p-3.5 rounded-2xl border border-white">
+          <div>
+            <label class="block text-xs font-bold mb-1">Thumbnail Image Upload</label>
+            <input id="vid-thumb-file" type="file" accept="image/*" onchange="handleThumbUpload(event)" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#4F772D]/15 file:text-[#3F6623]" />
+            <label class="block text-xs font-bold mt-2.5 mb-1">Thumbnail Text / Layout Notes</label>
+            <input id="vid-thumb-notes" type="text" placeholder="e.g., Cozy desk shot, serif text 'Lock In 2027'" class="glass-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div class="flex items-center justify-center rounded-xl overflow-hidden bg-[#E9EDE3] min-h-[110px] border border-white">
+            <img id="vid-thumb-preview" src="" alt="Thumbnail preview" class="hidden w-full h-28 object-cover" />
+            <span id="vid-thumb-placeholder" class="text-xs font-medium px-3 text-center" style="color: var(--ink-muted);">No thumbnail uploaded yet</span>
+          </div>
+        </div>
+
+        <!-- Script Editor -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold">Video Script &amp; Talking Points</label>
+            <span id="vid-word-count" class="text-[11px] font-medium" style="color: var(--ink-muted);">0 words (~0 min read)</span>
+          </div>
+          <textarea id="vid-script" rows="5" oninput="updateScriptStats()" placeholder="Hook, intro, Pomodoro study segments, B-roll cues, outro..." class="glass-input w-full p-3 text-sm leading-relaxed"></textarea>
+        </div>
+
+        <!-- Description & Tags -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold">YouTube Description &amp; Timestamps</label>
+            <button type="button" onclick="copyVidDescription()" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg" style="background: var(--accent-soft); color: var(--accent-primary);">Copy Description</button>
+          </div>
+          <textarea id="vid-desc" rows="3" placeholder="Video summary, study playlist links, timestamps, hashtags..." class="glass-input w-full p-3 text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="vid-delete-btn" onclick="deleteCurrentVideo()" class="hidden text-xs font-semibold text-red-700 px-3 py-2 rounded-xl hover:bg-red-50">Delete Video</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeVideoModal()" class="btn-glass px-4 py-2 text-xs font-semibold">Cancel</button>
+            <button type="submit" class="btn-matcha px-5 py-2 text-xs font-bold">Save Video Assets</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: THE COVE — ADD PHOTO & STORY MEMORY                          -->
+  <!-- ===================================================================== -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+    <div class="glass-panel bg-white/90 max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-black/5 pb-3">
+        <h3 class="text-lg font-extrabold">Add Memory to The Cove</h3>
+        <button type="button" onclick="closeMemoryModal()" class="btn-glass p-2 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="saveNewMemory(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold mb-1">Choose or Create Album</label>
+          <input id="mem-album" list="album-suggestions" required placeholder="e.g., Motivation, Loved Ones, 2027 Wins" class="glass-input w-full px-3.5 py-2 text-sm" />
+          <datalist id="album-suggestions">
+            <option value="Motivation">
+            <option value="Loved Ones">
+            <option value="2027 Milestones">
+            <option value="Peace & Self-Love">
+          </datalist>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Photo (Optional — or uses Matcha Art Card)</label>
+          <input id="mem-photo-file" type="file" accept="image/*" onchange="handleMemoryPhotoUpload(event)" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#4F772D]/15 file:text-[#3F6623]" />
+          <img id="mem-photo-preview" src="" alt="Preview" class="hidden mt-2 w-full h-36 object-cover rounded-xl border border-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Caption / Memory Title</label>
+          <input id="mem-caption" type="text" required placeholder="e.g., Dinner with Mom & Dad after first profitable week" class="glass-input w-full px-3.5 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Short Story Description</label>
+          <textarea id="mem-story" rows="4" required placeholder="Write the story behind this moment so your future self remembers why it mattered..." class="glass-input w-full p-3 text-sm leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMemoryModal()" class="btn-glass px-4 py-2 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-matcha px-5 py-2 text-xs font-bold">Preserve in The Cove</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ADD BUSINESS WEEKLY OPERATIONS BLOCK                         -->
+  <!-- ===================================================================== -->
+  <div id="biz-block-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+    <div class="glass-panel bg-white/90 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-black/5 pb-3">
+        <h3 class="text-lg font-extrabold">Add Weekly Business Block</h3>
+        <button type="button" onclick="closeBizBlockModal()" class="btn-glass p-2 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="saveBizBlock(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">Day &amp; Time Window</label>
+          <input id="biz-block-day" type="text" required placeholder="e.g., Wednesday • 5:30 PM – 7:00 PM" class="glass-input w-full px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Focus Area</label>
+          <input id="biz-block-title" type="text" required placeholder="e.g., Supplier & Ingredient Prep" class="glass-input w-full px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Action Details</label>
+          <textarea id="biz-block-desc" rows="3" required placeholder="What gets accomplished during this block?" class="glass-input w-full p-3 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBizBlockModal()" class="btn-glass px-4 py-2 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="btn-matcha px-5 py-2 text-xs font-bold">Add Schedule Block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: BACKUP, EXPORT & DATA CONTROLS                               -->
+  <!-- ===================================================================== -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/25 backdrop-blur-sm">
+    <div class="glass-panel bg-white/90 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-black/5 pb-3">
+        <h3 class="text-lg font-extrabold">MatchaOS Data &amp; iPad Sync</h3>
+        <button type="button" onclick="closeBackupModal()" class="btn-glass p-2 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);">
+        All your entries save automatically in your browser. Use the tools below to sync events to your iPad Apple Calendar or export a full backup file.
+      </p>
+      <div class="space-y-2.5">
+        <button type="button" onclick="exportICS()" class="btn-matcha w-full py-2.5 text-xs font-bold">Download iPad Apple Calendar (.ics)</button>
+        <button type="button" onclick="exportJSON()" class="btn-glass w-full py-2.5 text-xs font-semibold">Export Full Backup (.json)</button>
+        <label class="btn-glass w-full py-2.5 text-xs font-semibold flex items-center justify-center cursor-pointer">
+          <span>Restore from Backup (.json)</span>
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+        <div class="pt-3 border-t border-black/5">
+          <button type="button" id="reset-confirm-btn" onclick="handleResetConfirm()" class="w-full py-2 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl transition cursor-pointer">Reset All Data to Blank Slate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       MATCHAOS 2027 — STATE ARCHITECTURE & SAFE LOCALSTORAGE PERSISTENCE
+       ======================================================================== */
+    const STORAGE_KEY = 'matchaOS_2027_clean_v1';
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    const TODAY = getTodayISO();
+
+    function createDefaultState() {
+      return {
+        activeTab: 'overview',
+        selectedDate: TODAY,
+        calViewYear: 2027,
+        calViewMonth: 0, // January 2027
+        bizName: '',
+        habits: [
+          { id: 'h1', title: 'Mindful Wake & Hydration', sub: '5 mins calm before phone', cat: 'Wellness', icon: 'sun', completedDates: [] },
+          { id: 'h2', title: '45m Deep Pomodoro Study', sub: '1 focused block after school', cat: 'Academic', icon: 'book', completedDates: [] },
+          { id: 'h3', title: 'Business Ledger & Stock Check', sub: 'Log every ₱ in & out', cat: 'Business', icon: 'chart', completedDates: [] },
+          { id: 'h4', title: 'YouTube Micro-Progress', sub: '15m script, b-roll, or edit', cat: 'YouTube', icon: 'play', completedDates: [] },
+          { id: 'h5', title: 'Kindness + Self-Respect Check', sub: 'Warm to parents, firm boundaries', cat: 'Wellness', icon: 'heart', completedDates: [] },
+          { id: 'h6', title: '10m Tomorrow Prep Reset', sub: 'Pack bag & set top 3 tasks', cat: 'Academic', icon: 'spark', completedDates: [] }
+        ],
+        yearlyMonths: [
+          { name: 'Jan', status: 'planned' },
+          { name: 'Feb', status: 'planned' },
+          { name: 'Mar', status: 'planned' },
+          { name: 'Apr', status: 'planned' },
+          { name: 'May', status: 'planned' },
+          { name: 'Jun', status: 'shield' },
+          { name: 'Jul', status: 'shield' },
+          { name: 'Aug', status: 'shield' },
+          { name: 'Sep', status: 'shield' },
+          { name: 'Oct', status: 'shield' },
+          { name: 'Nov', status: 'shield' },
+          { name: 'Dec', status: 'planned' }
+        ],
+        bizEntries: [],
+        bizSchedule: [],
+        personalEntries: [],
+        calendarTasks: [],
+        videos: [],
+        principles: {
+          worth: '',
+          boundary: '',
+          cherish: ''
+        },
+        vents: [],
+        memories: []
+      };
+    }
+
+    function loadState() {
+      const base = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return base;
+        return {
+          ...base,
+          ...parsed,
+          habits: Array.isArray(parsed.habits) ? parsed.habits.map(h => ({
+            ...h,
+            completedDates: Array.isArray(h.completedDates) ? h.completedDates : []
+          })) : base.habits,
+          yearlyMonths: Array.isArray(parsed.yearlyMonths) && parsed.yearlyMonths.length === 12 ? parsed.yearlyMonths : base.yearlyMonths,
+          bizEntries: Array.isArray(parsed.bizEntries) ? parsed.bizEntries : [],
+          bizSchedule: Array.isArray(parsed.bizSchedule) ? parsed.bizSchedule : [],
+          personalEntries: Array.isArray(parsed.personalEntries) ? parsed.personalEntries : [],
+          calendarTasks: Array.isArray(parsed.calendarTasks) ? parsed.calendarTasks : [],
+          videos: Array.isArray(parsed.videos) ? parsed.videos : [],
+          principles: parsed.principles && typeof parsed.principles === 'object' ? { ...base.principles, ...parsed.principles } : base.principles,
+          vents: Array.isArray(parsed.vents) ? parsed.vents : [],
+          memories: Array.isArray(parsed.memories) ? parsed.memories : []
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage limit reached — export a backup soon');
+      }
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatPHP(num) {
+      const n = Number(num) || 0;
+      return '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    }
+
+    /* ========================================================================
+       NAVIGATION & AUTOMATIC MATCHA PALETTE SHIFTING
+       ======================================================================== */
+    function switchTab(tabName) {
+      const validTabs = ['overview', 'business', 'life', 'youtube', 'cove'];
+      const targetTab = validTabs.includes(tabName) ? tabName : 'overview';
+      state.activeTab = targetTab;
+      saveState();
+
+      // Automatically shift matcha color palette based on category
+      document.body.setAttribute('data-theme', targetTab);
+
+      validTabs.forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== targetTab);
+      });
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === targetTab);
+      });
+
+      renderAll();
+    }
+
+    function getHabitIconSVG(icon) {
+      const icons = {
+        sun: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+        book: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        chart: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        play: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+        heart: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        spark: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>'
+      };
+      return icons[icon] || icons.spark;
+    }
+
+    /* ========================================================================
+       1. COMMAND CENTER (OVERVIEW) RENDERING & ACTIONS
+       ======================================================================== */
+    function toggleHabitToday(habitId) {
+      const h = state.habits.find(item => item.id === habitId);
+      if (!h) return;
+      if (!Array.isArray(h.completedDates)) h.completedDates = [];
+      const idx = h.completedDates.indexOf(TODAY);
+      if (idx > -1) {
+        h.completedDates.splice(idx, 1);
+        showToast(`Unmarked "${h.title}"`);
+      } else {
+        h.completedDates.push(TODAY);
+        showToast(`Completed "${h.title}"!`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function activateLowEnergyMode() {
+      const coreIds = ['h1', 'h2', 'h5'];
+      let updated = 0;
+      coreIds.forEach(id => {
+        const h = state.habits.find(x => x.id === id);
+        if (h) {
+          if (!Array.isArray(h.completedDates)) h.completedDates = [];
+          if (!h.completedDates.includes(TODAY)) {
+            h.completedDates.push(TODAY);
+            updated++;
+          }
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(updated > 0 ? 'Tired School Day Mode: 3 core habits protected!' : 'Core 3 habits already protected today!');
+    }
+
+    function cycleMonthStatus(index) {
+      const order = ['planned', 'shield', 'active'];
+      const m = state.yearlyMonths[index];
+      if (!m) return;
+      const next = order[(order.indexOf(m.status) + 1) % order.length];
+      m.status = next;
+      saveState();
+      renderOverview();
+      showToast(`${m.name} 2027 set to ${next.toUpperCase()}`);
+    }
+
+    function handleQuickCapture(e) {
+      e.preventDefault();
+      const type = document.getElementById('qc-type').value;
+      const text = document.getElementById('qc-text').value.trim();
+      const amount = parseFloat(document.getElementById('qc-amount').value) || 0;
+      if (!text) return;
+
+      if (type === 'todo') {
+        state.calendarTasks.unshift({
+          id: 't' + Date.now(),
+          date: TODAY,
+          time: '17:00',
+          title: text,
+          cat: 'Personal',
+          done: false
+        });
+        showToast('Added to Today\'s To-Do & Calendar');
+      } else if (type === 'biz-expense' || type === 'biz-income') {
+        if (amount <= 0) {
+          showToast('Please enter a valid amount in ₱');
+          return;
+        }
+        state.bizEntries.unshift({
+          id: 'b' + Date.now(),
+          date: TODAY,
+          type: type === 'biz-income' ? 'income' : 'expense',
+          category: type === 'biz-income' ? 'Product Sales' : 'Ingredients',
+          item: text,
+          amount
+        });
+        showToast('Logged to Food Business Ledger');
+      } else if (type === 'personal-expense') {
+        if (amount <= 0) {
+          showToast('Please enter a valid amount in ₱');
+          return;
+        }
+        state.personalEntries.unshift({
+          id: 'p' + Date.now(),
+          date: TODAY,
+          type: 'expense',
+          category: 'Food & Matcha',
+          item: text,
+          amount
+        });
+        showToast('Logged to Personal Money Tracker');
+      } else if (type === 'video-idea') {
+        state.videos.unshift({
+          id: 'v' + Date.now(),
+          title: text,
+          status: 'Draft / Planning',
+          thumbUrl: '',
+          thumbNotes: 'Concept captured from Command Center',
+          script: '',
+          desc: ''
+        });
+        showToast('Saved to Study YouTube Pipeline');
+      }
+
+      document.getElementById('qc-text').value = '';
+      document.getElementById('qc-amount').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function renderOverview() {
+      // Progress Ring & Habit Count
+      const totalHabits = state.habits.length;
+      const doneToday = state.habits.filter(h => Array.isArray(h.completedDates) && h.completedDates.includes(TODAY)).length;
+      const pct = totalHabits > 0 ? Math.round((doneToday / totalHabits) * 100) : 0;
+      const circumference = 251.2;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const ringEl = document.getElementById('overview-progress-ring');
+      if (ringEl) ringEl.style.strokeDashoffset = String(offset);
+      const pctEl = document.getElementById('overview-ring-pct');
+      if (pctEl) pctEl.textContent = pct + '%';
+      const fracEl = document.getElementById('overview-habit-fraction');
+      if (fracEl) fracEl.textContent = `${doneToday} / ${totalHabits} Done`;
+
+      // 12-Month Consistency Strip
+      const strip = document.getElementById('yearly-months-strip');
+      if (strip) {
+        strip.innerHTML = state.yearlyMonths.map((m, idx) => {
+          let bg = 'bg-white/60 text-[#485843] border-white/80';
+          let label = 'Plan';
+          if (m.status === 'active') {
+            bg = 'bg-[#3F6623] text-white border-transparent shadow-sm';
+            label = 'Active';
+          } else if (m.status === 'shield') {
+            bg = 'bg-[#6B9046]/20 text-[#2E5A1C] border-[#6B9046]/40';
+            label = 'Shield';
+          }
+          return `
+            <button type="button" onclick="cycleMonthStatus(${idx})" class="p-2 rounded-xl border text-center transition hover:scale-105 cursor-pointer ${bg}">
+              <div class="text-xs font-extrabold">${escapeHTML(m.name)}</div>
+              <div class="text-[9px] font-semibold opacity-85">${label}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Graphic Habit Toggle Grid
+      const grid = document.getElementById('dashboard-habit-grid');
+      if (grid) {
+        grid.innerHTML = state.habits.map(h => {
+          const isDone = Array.isArray(h.completedDates) && h.completedDates.includes(TODAY);
+          return `
+            <div onclick="toggleHabitToday('${h.id}')" class="habit-tile p-4 flex flex-col justify-between min-h-[132px] ${isDone ? 'completed' : ''}">
+              <div class="relative z-10 flex items-center justify-between">
+                <div class="habit-icon-wrap w-9 h-9 rounded-xl flex items-center justify-center transition" style="${isDone ? '' : 'background: var(--accent-soft); color: var(--accent-primary);'}">
+                  ${getHabitIconSVG(h.icon)}
+                </div>
+                <span class="w-6 h-6 rounded-full flex items-center justify-center border transition ${isDone ? 'bg-white text-[#3F6623] border-white' : 'border-black/15 bg-white/60'}">
+                  ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </span>
+              </div>
+              <div class="relative z-10 mt-3">
+                <div class="habit-text font-bold text-xs sm:text-sm leading-snug">${escapeHTML(h.title)}</div>
+                <div class="habit-sub text-[11px] mt-0.5 leading-tight" style="${isDone ? '' : 'color: var(--ink-muted);'}">${escapeHTML(h.sub)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // KPIs
+      const bizRev = state.bizEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const bizExp = state.bizEntries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const bizNet = bizRev - bizExp;
+      const bizMargin = bizRev > 0 ? Math.round((bizNet / bizRev) * 100) : 0;
+
+      const kpiNet = document.getElementById('kpi-net-income');
+      if (kpiNet) kpiNet.textContent = formatPHP(bizNet);
+      const kpiMargin = document.getElementById('kpi-profit-margin');
+      if (kpiMargin) kpiMargin.textContent = bizRev > 0 ? `${bizMargin}% profit margin` : 'Log sales to track margin';
+
+      const persIn = state.personalEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const persOut = state.personalEntries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const kpiPers = document.getElementById('kpi-personal-bal');
+      if (kpiPers) kpiPers.textContent = formatPHP(persIn - persOut);
+
+      const postedCount = state.videos.filter(v => v.status === 'Finished & Posted').length;
+      const kpiYt = document.getElementById('kpi-yt-count');
+      if (kpiYt) kpiYt.textContent = `${state.videos.length} Video${state.videos.length === 1 ? '' : 's'}`;
+      const kpiYtPosted = document.getElementById('kpi-yt-posted');
+      if (kpiYtPosted) kpiYtPosted.textContent = `${postedCount} posted in 2027`;
+
+      const kpiCove = document.getElementById('kpi-cove-count');
+      if (kpiCove) kpiCove.textContent = `${state.memories.length} Memor${state.memories.length === 1 ? 'y' : 'ies'}`;
+
+      // Today's Tasks
+      const todayTasks = state.calendarTasks.filter(t => t.date === TODAY);
+      const taskContainer = document.getElementById('overview-today-tasks');
+      if (taskContainer) {
+        if (todayTasks.length === 0) {
+          taskContainer.innerHTML = `<div class="p-4 rounded-2xl bg-white/50 text-xs text-center" style="color: var(--ink-muted);">No tasks scheduled for today yet. Use Quick-Capture or open your Planner to add one.</div>`;
+        } else {
+          taskContainer.innerHTML = todayTasks.map(t => `
+            <div onclick="toggleCalendarTask('${t.id}')" class="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/80 cursor-pointer hover:bg-white/85 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-lg flex items-center justify-center border ${t.done ? 'bg-[#3F6623] border-[#3F6623] text-white' : 'border-black/20 bg-white'}">
+                  ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </span>
+                <div>
+                  <div class="text-sm font-semibold ${t.done ? 'line-through opacity-55' : ''}">${escapeHTML(t.title)}</div>
+                  <div class="text-[11px]" style="color: var(--ink-muted);">${escapeHTML(t.time || 'Anytime')} • ${escapeHTML(t.cat)}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">${escapeHTML(t.cat)}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Smart Insights
+      const inProgressVids = state.videos.filter(v => v.status !== 'Finished & Posted').length;
+      const insightsEl = document.getElementById('overview-smart-insights');
+      if (insightsEl) {
+        insightsEl.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-white/55 border border-white/80">
+            <div class="text-xs font-bold" style="color: var(--accent-primary);">Food Business Health</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">
+              ${state.bizEntries.length === 0
+                ? 'Ready for your first batch: log your ingredient costs and sales in the Food Business tab to see live profit margins.'
+                : `Net income is <strong>${formatPHP(bizNet)}</strong> (${bizMargin}% margin). Keep logging every item for clear scaling decisions.`}
+            </p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/55 border border-white/80">
+            <div class="text-xs font-bold" style="color: var(--accent-primary);">Study YouTube Momentum</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">
+              ${state.videos.length === 0
+                ? 'Your video studio is clean and ready. Add your first Study With Me or productivity video idea in the Study YouTube tab.'
+                : `You have <strong>${inProgressVids} video(s)</strong> in production and <strong>${postedCount} posted</strong>. Batch-film during weekend mornings.`}
+            </p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/55 border border-white/80">
+            <div class="text-xs font-bold" style="color: var(--accent-primary);">Self-Worth &amp; Balance Reminder</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">
+              Consistency is built on sustainable days—use <strong>Tired School Day Mode</strong> whenever classes drain your battery.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    /* ========================================================================
+       2. FOOD BUSINESS STUDIO RENDERING & ACTIONS (GOAL 1)
+       ======================================================================== */
+    function saveBizName(val) {
+      state.bizName = val.trim();
+      saveState();
+      showToast('Business name saved');
+    }
+
+    function addBusinessEntry(e) {
+      e.preventDefault();
+      const type = document.getElementById('biz-type').value;
+      const category = document.getElementById('biz-category').value;
+      const item = document.getElementById('biz-item').value.trim();
+      const amount = parseFloat(document.getElementById('biz-amount').value);
+      const date = document.getElementById('biz-date').value || TODAY;
+      if (!item || isNaN(amount) || amount <= 0) return;
+
+      state.bizEntries.unshift({
+        id: 'b' + Date.now(),
+        date,
+        type,
+        category,
+        item,
+        amount
+      });
+      document.getElementById('biz-item').value = '';
+      document.getElementById('biz-amount').value = '';
+      saveState();
+      renderAll();
+      showToast('Business transaction recorded');
+    }
+
+    function deleteBizEntry(id) {
+      state.bizEntries = state.bizEntries.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+      showToast('Entry removed');
+    }
+
+    function openBizBlockModal() {
+      const m = document.getElementById('biz-block-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeBizBlockModal() {
+      const m = document.getElementById('biz-block-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function saveBizBlock(e) {
+      e.preventDefault();
+      const day = document.getElementById('biz-block-day').value.trim();
+      const title = document.getElementById('biz-block-title').value.trim();
+      const desc = document.getElementById('biz-block-desc').value.trim();
+      if (!day || !title) return;
+
+      state.bizSchedule.push({
+        id: 'bs' + Date.now(),
+        day,
+        title,
+        desc: desc || 'Dedicated business execution block'
+      });
+      document.getElementById('biz-block-day').value = '';
+      document.getElementById('biz-block-title').value = '';
+      document.getElementById('biz-block-desc').value = '';
+      closeBizBlockModal();
+      saveState();
+      renderBusiness();
+      showToast('Added business schedule block');
+    }
+
+    function deleteBizBlock(id) {
+      state.bizSchedule = state.bizSchedule.filter(s => s.id !== id);
+      saveState();
+      renderBusiness();
+      showToast('Schedule block removed');
+    }
+
+    function renderBusiness() {
+      const nameInput = document.getElementById('biz-venture-name');
+      if (nameInput) nameInput.value = state.bizName || '';
+
+      const rev = state.bizEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const exp = state.bizEntries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const net = rev - exp;
+      const margin = rev > 0 ? Math.round((net / rev) * 100) : 0;
+
+      const revEl = document.getElementById('biz-total-rev');
+      if (revEl) revEl.textContent = formatPHP(rev);
+      const expEl = document.getElementById('biz-total-exp');
+      if (expEl) expEl.textContent = formatPHP(exp);
+      const netEl = document.getElementById('biz-net-inc');
+      if (netEl) netEl.textContent = formatPHP(net);
+      const marginEl = document.getElementById('biz-margin-pct');
+      if (marginEl) marginEl.textContent = margin + '%';
+
+      // Monthly Aggregation for SVG Trend Chart
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const monthly = monthNames.map((m, idx) => {
+        const mStr = String(idx + 1).padStart(2, '0');
+        const entries = state.bizEntries.filter(e => e.date && e.date.slice(5, 7) === mStr);
+        const r = entries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount || 0), 0);
+        const x = entries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount || 0), 0);
+        return { label: m, rev: r, exp: x, net: r - x };
+      });
+
+      const maxVal = Math.max(1000, ...monthly.map(m => Math.max(m.rev, m.exp)));
+      const svgW = 680;
+      const svgH = 220;
+      const padL = 48;
+      const padB = 28;
+      const chartH = svgH - padB - 16;
+      const colW = (svgW - padL - 16) / 12;
+
+      let barsSVG = '';
+      let linePoints = [];
+
+      monthly.forEach((m, i) => {
+        const x0 = padL + i * colW + 6;
+        const revH = (m.rev / maxVal) * chartH;
+        const expH = (m.exp / maxVal) * chartH;
+        const netY = 16 + chartH - (Math.max(0, m.net) / maxVal) * chartH;
+        linePoints.push(`${x0 + 14},${netY}`);
+
+        barsSVG += `
+          <rect x="${x0}" y="${16 + chartH - revH}" width="12" height="${revH}" rx="4" fill="#4F772D" opacity="0.88" />
+          <rect x="${x0 + 15}" y="${16 + chartH - expH}" width="12" height="${expH}" rx="4" fill="#C58F65" opacity="0.88" />
+          <text x="${x0 + 14}" y="${svgH - 8}" text-anchor="middle" font-size="10" fill="#73846D" font-weight="600">${m.label}</text>
+        `;
+      });
+
+      const chartContainer = document.getElementById('biz-chart-container');
+      if (chartContainer) {
+        chartContainer.innerHTML = `
+          <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full min-w-[540px] h-auto">
+            <line x1="${padL}" y1="16" x2="${svgW - 10}" y2="16" stroke="rgba(0,0,0,0.06)" stroke-dasharray="4"/>
+            <line x1="${padL}" y1="${16 + chartH / 2}" x2="${svgW - 10}" y2="${16 + chartH / 2}" stroke="rgba(0,0,0,0.06)" stroke-dasharray="4"/>
+            <line x1="${padL}" y1="${16 + chartH}" x2="${svgW - 10}" y2="${16 + chartH}" stroke="rgba(0,0,0,0.12)"/>
+            <text x="${padL - 6}" y="20" text-anchor="end" font-size="9" fill="#73846D">₱${Math.round(maxVal / 1000)}k</text>
+            <text x="${padL - 6}" y="${20 + chartH / 2}" text-anchor="end" font-size="9" fill="#73846D">₱${Math.round(maxVal / 2000)}k</text>
+            <text x="${padL - 6}" y="${16 + chartH}" text-anchor="end" font-size="9" fill="#73846D">₱0</text>
+            ${barsSVG}
+            <polyline fill="none" stroke="#182315" stroke-width="2.2" points="${linePoints.join(' ')}" />
+            ${linePoints.map(pt => {
+              const [cx, cy] = pt.split(',');
+              return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#182315" stroke="#FFFFFF" stroke-width="1.2" />`;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      // Expense Category Breakdown
+      const expMap = {};
+      state.bizEntries.filter(e => e.type === 'expense').forEach(e => {
+        expMap[e.category] = (expMap[e.category] || 0) + Number(e.amount || 0);
+      });
+      const sortedCats = Object.entries(expMap).sort((a, b) => b[1] - a[1]);
+      const expBarsEl = document.getElementById('biz-expense-bars');
+      if (expBarsEl) {
+        expBarsEl.innerHTML = sortedCats.length === 0
+          ? `<div class="text-xs" style="color: var(--ink-muted);">No business expenses logged yet.</div>`
+          : sortedCats.map(([cat, val]) => {
+            const p = exp > 0 ? Math.round((val / exp) * 100) : 0;
+            return `
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>${escapeHTML(cat)}</span>
+                  <span>${formatPHP(val)} (${p}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/70 overflow-hidden">
+                  <div class="h-full rounded-full" style="width: ${p}%; background: var(--accent-primary);"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      // Smart Business Diagnosis
+      const topCat = sortedCats[0] ? sortedCats[0][0] : null;
+      const advisorEl = document.getElementById('biz-advisor-text');
+      if (advisorEl) {
+        advisorEl.innerHTML = state.bizEntries.length === 0
+          ? `Log your first ingredient purchase or product sale to unlock automated profit-margin insights and scaling tips.`
+          : `Your highest cost driver is <strong>${escapeHTML(topCat || 'Ingredients')}</strong>. 
+          ${margin >= 40
+            ? `With a strong <strong>${margin}% profit margin</strong>, consider reinvesting 20% of net income into bulk packaging to lower per-unit cost.`
+            : `Aim for a <strong>45%+ margin</strong> by pricing bundles and requiring pre-order deposits before buying ingredients.`}`;
+      }
+
+      // Ledger Table
+      const filterEl = document.getElementById('biz-filter-type');
+      const filter = filterEl ? filterEl.value : 'all';
+      const filtered = state.bizEntries.filter(e => filter === 'all' || e.type === filter);
+      const ledgerBody = document.getElementById('biz-ledger-body');
+      if (ledgerBody) {
+        ledgerBody.innerHTML = filtered.length === 0
+          ? `<tr><td colspan="5" class="py-6 text-center text-xs" style="color: var(--ink-muted);">No business transactions recorded yet. Use the form on the left to add your first entry.</td></tr>`
+          : filtered.map(e => `
+          <tr class="hover:bg-white/40 transition">
+            <td class="py-2.5 px-3 text-xs whitespace-nowrap" style="color: var(--ink-muted);">${escapeHTML(e.date)}</td>
+            <td class="py-2.5 px-3 font-medium text-xs sm:text-sm">${escapeHTML(e.item)}</td>
+            <td class="py-2.5 px-3"><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70">${escapeHTML(e.category)}</span></td>
+            <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap ${e.type === 'income' ? 'text-[#2E5A1C]' : 'text-[#8F5338]'}">
+              ${e.type === 'income' ? '+' : '-'}${formatPHP(e.amount)}
+            </td>
+            <td class="py-2.5 px-2 text-right">
+              <button type="button" onclick="deleteBizEntry('${e.id}')" class="text-xs opacity-50 hover:opacity-100 px-1.5" title="Delete">×</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Business Weekly Schedule
+      const bizSchedEl = document.getElementById('biz-schedule-grid');
+      if (bizSchedEl) {
+        bizSchedEl.innerHTML = state.bizSchedule.length === 0
+          ? `<div class="col-span-full p-5 rounded-2xl bg-white/45 border border-white/75 text-center text-xs" style="color: var(--ink-muted);">No weekly business blocks set yet. Click <strong>"+ Add Business Block"</strong> to schedule your prep, supplier, and client hours.</div>`
+          : state.bizSchedule.map(s => `
+          <div class="bg-white/55 border border-white/80 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">${escapeHTML(s.day)}</span>
+                <button type="button" onclick="deleteBizBlock('${s.id}')" class="text-xs opacity-45 hover:opacity-100 px-1" title="Remove">×</button>
+              </div>
+              <h4 class="font-bold text-sm mt-2.5">${escapeHTML(s.title)}</h4>
+              <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-secondary);">${escapeHTML(s.desc)}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ========================================================================
+       3. LIFE, CALENDAR, HABITS & PERSONAL BUDGETING (GOAL 2)
+       ======================================================================== */
+    function addCustomHabit(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-habit-title').value.trim();
+      const cat = document.getElementById('new-habit-cat').value;
+      if (!title) return;
+      state.habits.push({
+        id: 'h' + Date.now(),
+        title,
+        sub: `${cat} daily habit`,
+        cat,
+        icon: cat === 'Business' ? 'chart' : cat === 'YouTube' ? 'play' : cat === 'Wellness' ? 'heart' : 'book',
+        completedDates: []
+      });
+      document.getElementById('new-habit-title').value = '';
+      saveState();
+      renderAll();
+      showToast('Habit added & synced to Command Center');
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState();
+      renderAll();
+      showToast('Habit removed');
+    }
+
+    function changeCalMonth(delta) {
+      state.calViewMonth += delta;
+      if (state.calViewMonth > 11) {
+        state.calViewMonth = 0;
+        state.calViewYear++;
+      } else if (state.calViewMonth < 0) {
+        state.calViewMonth = 11;
+        state.calViewYear--;
+      }
+      saveState();
+      renderLife();
+    }
+
+    function selectCalendarDate(iso) {
+      state.selectedDate = iso;
+      saveState();
+      renderLife();
+    }
+
+    function addCalendarTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('cal-task-title').value.trim();
+      const cat = document.getElementById('cal-task-cat').value;
+      const time = document.getElementById('cal-task-time').value || '16:00';
+      if (!title) return;
+
+      state.calendarTasks.unshift({
+        id: 't' + Date.now(),
+        date: state.selectedDate,
+        time,
+        title,
+        cat,
+        done: false
+      });
+      document.getElementById('cal-task-title').value = '';
+      saveState();
+      renderAll();
+      showToast(`Scheduled on ${state.selectedDate}`);
+    }
+
+    function toggleCalendarTask(id) {
+      const t = state.calendarTasks.find(item => item.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+      renderAll();
+    }
+
+    function deleteCalendarTask(id) {
+      state.calendarTasks = state.calendarTasks.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function addPersonalEntry(e) {
+      e.preventDefault();
+      const type = document.getElementById('pers-type').value;
+      const category = document.getElementById('pers-cat').value;
+      const item = document.getElementById('pers-item').value.trim();
+      const amount = parseFloat(document.getElementById('pers-amount').value);
+      const date = document.getElementById('pers-date').value || TODAY;
+      if (!item || isNaN(amount) || amount <= 0) return;
+
+      state.personalEntries.unshift({
+        id: 'p' + Date.now(),
+        date,
+        type,
+        category,
+        item,
+        amount
+      });
+      document.getElementById('pers-item').value = '';
+      document.getElementById('pers-amount').value = '';
+      saveState();
+      renderAll();
+      showToast('Personal money entry saved');
+    }
+
+    function deletePersonalEntry(id) {
+      state.personalEntries = state.personalEntries.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function renderLife() {
+      // Habits List
+      const habitListEl = document.getElementById('life-habits-list');
+      if (habitListEl) {
+        habitListEl.innerHTML = state.habits.length === 0
+          ? `<div class="col-span-full p-5 rounded-2xl bg-white/50 text-xs text-center" style="color: var(--ink-muted);">No habits yet. Use the form above to add your first daily habit.</div>`
+          : state.habits.map(h => {
+            const done = Array.isArray(h.completedDates) && h.completedDates.includes(TODAY);
+            return `
+              <div class="p-4 rounded-2xl bg-white/60 border border-white/85 flex items-center justify-between gap-3">
+                <div onclick="toggleHabitToday('${h.id}')" class="flex items-center gap-3 cursor-pointer flex-1">
+                  <span class="w-7 h-7 rounded-xl flex items-center justify-center border transition ${done ? 'bg-[#2F6B48] border-[#2F6B48] text-white' : 'bg-white border-black/15'}">
+                    ${done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                  </span>
+                  <div>
+                    <div class="text-sm font-bold ${done ? 'line-through opacity-60' : ''}">${escapeHTML(h.title)}</div>
+                    <div class="text-[11px]" style="color: var(--ink-muted);">${escapeHTML(h.cat)} • ${(h.completedDates || []).length} total days</div>
+                  </div>
+                </div>
+                <button type="button" onclick="deleteHabit('${h.id}')" class="text-xs opacity-40 hover:opacity-100 px-2 py-1" title="Remove habit">×</button>
+              </div>
+            `;
+          }).join('');
+      }
+
+      // Monthly Calendar Grid
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const calTitle = document.getElementById('cal-month-title');
+      if (calTitle) calTitle.textContent = `${monthNames[state.calViewMonth]} ${state.calViewYear}`;
+
+      const firstDay = new Date(state.calViewYear, state.calViewMonth, 1).getDay();
+      const daysInMonth = new Date(state.calViewYear, state.calViewMonth + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="h-12 sm:h-14 rounded-xl bg-white/20"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${state.calViewYear}-${String(state.calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const tasksOnDay = state.calendarTasks.filter(t => t.date === iso);
+        const isSelected = state.selectedDate === iso;
+        const isToday = TODAY === iso;
+        cells += `
+          <button type="button" onclick="selectCalendarDate('${iso}')" class="h-12 sm:h-14 rounded-xl p-1.5 flex flex-col items-center justify-between border transition cursor-pointer ${isSelected ? 'bg-[#2F6B48] text-white border-transparent shadow-md' : isToday ? 'bg-white/90 border-[#2F6B48] font-bold' : 'bg-white/55 border-white/80 hover:bg-white/85'}">
+            <span class="text-xs font-bold">${d}</span>
+            <div class="flex gap-1">
+              ${tasksOnDay.slice(0, 3).map(() => `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-[#2F6B48]'}"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }
+      const calGrid = document.getElementById('calendar-grid');
+      if (calGrid) calGrid.innerHTML = cells;
+
+      // Selected Day Tasks
+      const selHeading = document.getElementById('selected-date-heading');
+      if (selHeading) selHeading.textContent = state.selectedDate;
+      const dayTasks = state.calendarTasks.filter(t => t.date === state.selectedDate);
+      const selCount = document.getElementById('selected-day-count');
+      if (selCount) selCount.textContent = `${dayTasks.length} item${dayTasks.length === 1 ? '' : 's'}`;
+
+      const selTasksEl = document.getElementById('selected-date-tasks');
+      if (selTasksEl) {
+        selTasksEl.innerHTML = dayTasks.length === 0
+          ? `<div class="p-4 rounded-2xl bg-white/45 text-xs text-center" style="color: var(--ink-muted);">Clear day! Add an event or to-do above.</div>`
+          : dayTasks.map(t => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-white/65 border border-white/85">
+            <div onclick="toggleCalendarTask('${t.id}')" class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <span class="w-5 h-5 rounded-lg flex items-center justify-center border ${t.done ? 'bg-[#2F6B48] border-[#2F6B48] text-white' : 'bg-white border-black/20'}">
+                ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+              </span>
+              <div>
+                <div class="text-xs sm:text-sm font-semibold ${t.done ? 'line-through opacity-55' : ''}">${escapeHTML(t.title)}</div>
+                <div class="text-[10px]" style="color: var(--ink-muted);">${escapeHTML(t.time || '')} • ${escapeHTML(t.cat)}</div>
+              </div>
+            </div>
+            <button type="button" onclick="deleteCalendarTask('${t.id}')" class="text-xs opacity-45 hover:opacity-100 px-1.5">×</button>
+          </div>
+        `).join('');
+      }
+
+      // Personal Money Tracker
+      const pIn = state.personalEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const pOut = state.personalEntries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const pInEl = document.getElementById('pers-in-total');
+      if (pInEl) pInEl.textContent = formatPHP(pIn);
+      const pOutEl = document.getElementById('pers-out-total');
+      if (pOutEl) pOutEl.textContent = formatPHP(pOut);
+      const pRemEl = document.getElementById('pers-rem-total');
+      if (pRemEl) pRemEl.textContent = formatPHP(pIn - pOut);
+
+      const pCatMap = {};
+      state.personalEntries.filter(e => e.type === 'expense').forEach(e => {
+        pCatMap[e.category] = (pCatMap[e.category] || 0) + Number(e.amount || 0);
+      });
+      const pSorted = Object.entries(pCatMap).sort((a, b) => b[1] - a[1]);
+      const persBarsEl = document.getElementById('pers-breakdown-bars');
+      if (persBarsEl) {
+        persBarsEl.innerHTML = pSorted.length === 0
+          ? `<div class="text-xs" style="color: var(--ink-muted);">No personal spending recorded yet.</div>`
+          : pSorted.map(([cat, val]) => {
+            const pct = pOut > 0 ? Math.round((val / pOut) * 100) : 0;
+            return `
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>${escapeHTML(cat)}</span>
+                  <span>${formatPHP(val)} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/80 overflow-hidden">
+                  <div class="h-full rounded-full" style="width: ${pct}%; background: var(--accent-primary);"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      const persListEl = document.getElementById('pers-entries-list');
+      if (persListEl) {
+        persListEl.innerHTML = state.personalEntries.length === 0
+          ? `<div class="text-xs p-3 text-center" style="color: var(--ink-muted);">No personal entries yet.</div>`
+          : state.personalEntries.map(e => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/70 text-xs">
+            <div>
+              <div class="font-bold">${escapeHTML(e.item)}</div>
+              <div class="text-[10px]" style="color: var(--ink-muted);">${escapeHTML(e.category)} • ${escapeHTML(e.date)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold ${e.type === 'income' ? 'text-[#2E5A1C]' : 'text-[#8F5338]'}">${e.type === 'income' ? '+' : '-'}${formatPHP(e.amount)}</span>
+              <button type="button" onclick="deletePersonalEntry('${e.id}')" class="opacity-50 hover:opacity-100">×</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ========================================================================
+       4. STUDY YOUTUBE STUDIO (GOAL 3)
+       ======================================================================== */
+    let currentYtFilter = 'all';
+    let tempThumbDataUrl = '';
+
+    function setYtFilter(status) {
+      currentYtFilter = status;
+      document.querySelectorAll('.yt-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-yt-filter') === status;
+        btn.classList.toggle('btn-matcha', active);
+        btn.classList.toggle('btn-glass', !active);
+      });
+      renderYouTube();
+    }
+
+    function openNewVideoModal() {
+      document.getElementById('video-modal-heading').textContent = 'New Study YouTube Video Project';
+      document.getElementById('vid-id').value = '';
+      document.getElementById('vid-title').value = '';
+      document.getElementById('vid-status').value = 'Draft / Planning';
+      document.getElementById('vid-thumb-notes').value = '';
+      document.getElementById('vid-script').value = '';
+      document.getElementById('vid-desc').value = '';
+      tempThumbDataUrl = '';
+      document.getElementById('vid-thumb-preview').classList.add('hidden');
+      document.getElementById('vid-thumb-placeholder').classList.remove('hidden');
+      document.getElementById('vid-delete-btn').classList.add('hidden');
+      updateScriptStats();
+      const m = document.getElementById('video-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEditVideoModal(id) {
+      const v = state.videos.find(item => item.id === id);
+      if (!v) return;
+      document.getElementById('video-modal-heading').textContent = 'Edit Video Script, Thumbnail & SEO';
+      document.getElementById('vid-id').value = v.id;
+      document.getElementById('vid-title').value = v.title || '';
+      document.getElementById('vid-status').value = v.status || 'Draft / Planning';
+      document.getElementById('vid-thumb-notes').value = v.thumbNotes || '';
+      document.getElementById('vid-script').value = v.script || '';
+      document.getElementById('vid-desc').value = v.desc || '';
+      tempThumbDataUrl = v.thumbUrl || '';
+
+      const img = document.getElementById('vid-thumb-preview');
+      const ph = document.getElementById('vid-thumb-placeholder');
+      if (tempThumbDataUrl) {
+        img.src = tempThumbDataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+      document.getElementById('vid-delete-btn').classList.remove('hidden');
+      updateScriptStats();
+      const m = document.getElementById('video-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const m = document.getElementById('video-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleThumbUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        tempThumbDataUrl = evt.target.result;
+        const img = document.getElementById('vid-thumb-preview');
+        img.src = tempThumbDataUrl;
+        img.classList.remove('hidden');
+        document.getElementById('vid-thumb-placeholder').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateScriptStats() {
+      const text = document.getElementById('vid-script').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.round(words / 130));
+      document.getElementById('vid-word-count').textContent = `${words} words (~${words === 0 ? 0 : mins} min read)`;
+    }
+
+    function copyVidDescription() {
+      const descEl = document.getElementById('vid-desc');
+      descEl.select();
+      document.execCommand('copy');
+      showToast('Description copied to clipboard!');
+    }
+
+    function saveVideoProject(e) {
+      e.preventDefault();
+      const id = document.getElementById('vid-id').value;
+      const payload = {
+        id: id || 'v' + Date.now(),
+        title: document.getElementById('vid-title').value.trim(),
+        status: document.getElementById('vid-status').value,
+        thumbUrl: tempThumbDataUrl,
+        thumbNotes: document.getElementById('vid-thumb-notes').value.trim(),
+        script: document.getElementById('vid-script').value,
+        desc: document.getElementById('vid-desc').value
+      };
+      if (!payload.title) return;
+
+      if (id) {
+        const idx = state.videos.findIndex(v => v.id === id);
+        if (idx > -1) state.videos[idx] = payload;
+      } else {
+        state.videos.unshift(payload);
+      }
+      closeVideoModal();
+      saveState();
+      renderAll();
+      showToast('Video project & assets saved');
+    }
+
+    function deleteCurrentVideo() {
+      const id = document.getElementById('vid-id').value;
+      if (!id) return;
+      state.videos = state.videos.filter(v => v.id !== id);
+      closeVideoModal();
+      saveState();
+      renderAll();
+      showToast('Video project deleted');
+    }
+
+    function markVideoPosted(id, evt) {
+      if (evt) evt.stopPropagation();
+      const v = state.videos.find(item => item.id === id);
+      if (!v) return;
+      v.status = v.status === 'Finished & Posted' ? 'Pending Upload' : 'Finished & Posted';
+      saveState();
+      renderAll();
+      showToast(v.status === 'Finished & Posted' ? 'Moved to Finished & Posted!' : 'Moved back to Active Queue');
+    }
+
+    function renderYouTube() {
+      const activeList = state.videos.filter(v => v.status !== 'Finished & Posted' && (currentYtFilter === 'all' || v.status === currentYtFilter));
+      const postedList = state.videos.filter(v => v.status === 'Finished & Posted');
+
+      const activeGrid = document.getElementById('yt-active-grid');
+      if (activeGrid) {
+        activeGrid.innerHTML = activeList.length === 0
+          ? `<div class="col-span-full glass-panel p-6 text-center text-xs" style="color: var(--ink-muted);">No videos in this stage yet. Click <strong>"+ New Video Project"</strong> to add your script, thumbnail, and description.</div>`
+          : activeList.map(v => `
+          <div onclick="openEditVideoModal('${v.id}')" class="glass-panel glass-panel-hover p-5 flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">${escapeHTML(v.status)}</span>
+                <button type="button" onclick="markVideoPosted('${v.id}', event)" title="Tick off as Finished & Posted" class="btn-glass px-2.5 py-1 text-[11px] font-bold flex items-center gap-1 hover:bg-[#4C6E27] hover:text-white">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Mark Posted
+                </button>
+              </div>
+              ${v.thumbUrl ? `<img src="${v.thumbUrl}" alt="Thumbnail" class="w-full h-32 object-cover rounded-xl mb-3 border border-white" />` : ''}
+              <h4 class="font-bold text-base leading-snug">${escapeHTML(v.title)}</h4>
+              <p class="text-xs mt-1.5 line-clamp-2" style="color: var(--ink-secondary);">${escapeHTML(v.thumbNotes || 'Click to open script, thumbnail & description vault')}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/60 flex items-center justify-between text-[11px]" style="color: var(--ink-muted);">
+              <span>${v.script ? v.script.trim().split(/\s+/).length + ' script words' : 'No script yet'}</span>
+              <span class="font-semibold" style="color: var(--accent-primary);">Open Assets →</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const postedBadge = document.getElementById('yt-posted-badge');
+      if (postedBadge) postedBadge.textContent = `${postedList.length} Published`;
+
+      const postedGrid = document.getElementById('yt-posted-grid');
+      if (postedGrid) {
+        postedGrid.innerHTML = postedList.length === 0
+          ? `<div class="col-span-full text-xs p-4 rounded-2xl bg-white/45 text-center" style="color: var(--ink-muted);">Tick the checkmark on any video above once published—it will appear here in your 2027 Finished &amp; Posted Showcase!</div>`
+          : postedList.map(v => `
+          <div onclick="openEditVideoModal('${v.id}')" class="p-4 rounded-2xl bg-white/65 border border-white/85 flex items-start justify-between gap-3 cursor-pointer hover:bg-white/90 transition">
+            <div>
+              <div class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3F6623]/15 text-[#3F6623] mb-1.5">
+                <span>✓ Finished &amp; Posted</span>
+              </div>
+              <h4 class="font-bold text-sm">${escapeHTML(v.title)}</h4>
+              <p class="text-[11px] mt-1 line-clamp-1" style="color: var(--ink-muted);">${escapeHTML(v.desc || 'Click to view archived script & description')}</p>
+            </div>
+            <button type="button" onclick="markVideoPosted('${v.id}', event)" class="text-[11px] underline opacity-60 hover:opacity-100 shrink-0">Undo</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ========================================================================
+       5. THE COVE — SELF-WORTH, VOICE VENT & PHOTO ALBUMS (GOAL 4)
+       ======================================================================== */
+    function savePrinciples() {
+      state.principles = {
+        worth: document.getElementById('principle-worth').value,
+        boundary: document.getElementById('principle-boundary').value,
+        cherish: document.getElementById('principle-cherish').value
+      };
+      saveState();
+      showToast('Personal principles & self-worth anchors saved');
+    }
+
+    // Web Speech API Voice Recognition for Venting
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleVoiceVent() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Voice recognition not supported in this browser — please type below');
+        return;
+      }
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.onstart = function() {
+        isRecording = true;
+        document.getElementById('voice-dot').classList.add('recording-pulse', 'bg-red-600');
+        document.getElementById('voice-btn-label').textContent = 'Listening... (Tap to Stop)';
+        showToast('Listening — speak freely');
+      };
+
+      recognition.onresult = function(event) {
+        const textarea = document.getElementById('vent-text');
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            const transcript = event.results[i][0].transcript.trim();
+            textarea.value += (textarea.value ? ' ' : '') + transcript;
+          }
+        }
+      };
+
+      recognition.onerror = function() {
+        isRecording = false;
+        document.getElementById('voice-dot').classList.remove('recording-pulse', 'bg-red-600');
+        document.getElementById('voice-btn-label').textContent = 'Voice Dictate';
+      };
+
+      recognition.onend = function() {
+        isRecording = false;
+        document.getElementById('voice-dot').classList.remove('recording-pulse', 'bg-red-600');
+        document.getElementById('voice-btn-label').textContent = 'Voice Dictate';
+      };
+
+      recognition.start();
+    }
+
+    function saveVentEntry(e) {
+      e.preventDefault();
+      const mood = document.getElementById('vent-mood').value;
+      const text = document.getElementById('vent-text').value.trim();
+      if (!text) return;
+
+      state.vents.unshift({
+        id: 'vn' + Date.now(),
+        date: TODAY,
+        mood,
+        text
+      });
+      document.getElementById('vent-text').value = '';
+      saveState();
+      renderCove();
+      showToast('Reflection safely stored in The Cove');
+    }
+
+    function deleteVent(id) {
+      state.vents = state.vents.filter(v => v.id !== id);
+      saveState();
+      renderCove();
+    }
+
+    // Cove Photo Story Albums
+    let currentAlbumFilter = 'All';
+    let tempMemoryPhotoUrl = '';
+
+    function openNewMemoryModal() {
+      document.getElementById('mem-album').value = currentAlbumFilter !== 'All' ? currentAlbumFilter : 'Motivation';
+      document.getElementById('mem-caption').value = '';
+      document.getElementById('mem-story').value = '';
+      tempMemoryPhotoUrl = '';
+      document.getElementById('mem-photo-preview').classList.add('hidden');
+      const m = document.getElementById('memory-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeMemoryModal() {
+      const m = document.getElementById('memory-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleMemoryPhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        tempMemoryPhotoUrl = evt.target.result;
+        const img = document.getElementById('mem-photo-preview');
+        img.src = tempMemoryPhotoUrl;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveNewMemory(e) {
+      e.preventDefault();
+      const album = document.getElementById('mem-album').value.trim() || 'Motivation';
+      const caption = document.getElementById('mem-caption').value.trim();
+      const story = document.getElementById('mem-story').value.trim();
+      if (!caption || !story) return;
+
+      state.memories.unshift({
+        id: 'm' + Date.now(),
+        album,
+        caption,
+        story,
+        imageUrl: tempMemoryPhotoUrl,
+        date: TODAY
+      });
+      closeMemoryModal();
+      saveState();
+      renderAll();
+      showToast(`Added to "${album}" album`);
+    }
+
+    function deleteMemory(id) {
+      state.memories = state.memories.filter(m => m.id !== id);
+      saveState();
+      renderAll();
+      showToast('Memory removed');
+    }
+
+    function renderCove() {
+      const worthEl = document.getElementById('principle-worth');
+      if (worthEl) worthEl.value = state.principles.worth || '';
+      const boundEl = document.getElementById('principle-boundary');
+      if (boundEl) boundEl.value = state.principles.boundary || '';
+      const cherishEl = document.getElementById('principle-cherish');
+      if (cherishEl) cherishEl.value = state.principles.cherish || '';
+
+      // Vents Archive
+      const ventList = document.getElementById('vent-list');
+      if (ventList) {
+        ventList.innerHTML = state.vents.length === 0
+          ? `<div class="p-4 rounded-2xl bg-white/45 text-xs text-center" style="color: var(--ink-muted);">Your safe venting space is ready whenever you need to let things out.</div>`
+          : state.vents.map(v => `
+          <div class="p-4 rounded-2xl bg-white/60 border border-white/85">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">${escapeHTML(v.mood)}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px]" style="color: var(--ink-muted);">${escapeHTML(v.date)}</span>
+                <button type="button" onclick="deleteVent('${v.id}')" class="text-xs opacity-45 hover:opacity-100">×</button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-primary);">${escapeHTML(v.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      // Dynamic Album Tabs
+      const defaultAlbums = ['Motivation', 'Loved Ones', '2027 Milestones'];
+      const albums = ['All', ...new Set([...defaultAlbums, ...state.memories.map(m => m.album)])];
+      const albumTabsEl = document.getElementById('album-tabs');
+      if (albumTabsEl) {
+        albumTabsEl.innerHTML = albums.map(alb => {
+          const active = currentAlbumFilter === alb;
+          return `<button type="button" onclick="currentAlbumFilter=${JSON.stringify(alb)}; renderCove();" class="px-3.5 py-1.5 text-xs font-semibold ${active ? 'btn-matcha' : 'btn-glass'}">${escapeHTML(alb)}</button>`;
+        }).join('');
+      }
+
+      // Photo Album Cards
+      const filteredMems = state.memories.filter(m => currentAlbumFilter === 'All' || m.album === currentAlbumFilter);
+      const albumsGrid = document.getElementById('cove-albums-grid');
+      if (albumsGrid) {
+        albumsGrid.innerHTML = filteredMems.length === 0
+          ? `<div class="col-span-full p-6 rounded-2xl bg-white/45 border border-white/75 text-center text-xs" style="color: var(--ink-muted);">No memories in "${escapeHTML(currentAlbumFilter)}" yet. Click <strong>"+ Add Photo &amp; Story"</strong> to preserve a meaningful moment.</div>`
+          : filteredMems.map(m => `
+          <div class="glass-panel overflow-hidden flex flex-col justify-between bg-white/65">
+            <div>
+              ${m.imageUrl
+                ? `<img src="${m.imageUrl}" alt="${escapeHTML(m.caption)}" class="w-full h-48 object-cover" />`
+                : `<div class="w-full h-40 p-5 flex flex-col justify-between" style="background: linear-gradient(135deg, rgba(122,158,84,0.28), rgba(198,162,168,0.26));">
+                    <span class="self-start text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80" style="color: var(--accent-primary);">${escapeHTML(m.album)}</span>
+                    <div class="font-display font-bold text-base leading-snug" style="color: var(--ink-primary);">“${escapeHTML(m.caption)}”</div>
+                  </div>`
+              }
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">${escapeHTML(m.album)}</span>
+                  <span class="text-[11px]" style="color: var(--ink-muted);">${escapeHTML(m.date)}</span>
+                </div>
+                <h4 class="font-bold text-sm mt-1">${escapeHTML(m.caption)}</h4>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--ink-secondary);">${escapeHTML(m.story)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-4 flex justify-end">
+              <button type="button" onclick="deleteMemory('${m.id}')" class="text-[11px] font-medium opacity-50 hover:opacity-100">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ========================================================================
+       BACKUP, IMPORT & IPAD CALENDAR (.ICS) EXPORT
+       ======================================================================== */
+    let resetArmed = false;
+
+    function openBackupModal() {
+      resetArmed = false;
+      const btn = document.getElementById('reset-confirm-btn');
+      if (btn) btn.textContent = 'Reset All Data to Blank Slate';
+      const m = document.getElementById('backup-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const m = document.getElementById('backup-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleResetConfirm() {
+      const btn = document.getElementById('reset-confirm-btn');
+      if (!resetArmed) {
+        resetArmed = true;
+        if (btn) btn.textContent = 'Click Again to Confirm Full Reset';
+        return;
+      }
+      state = createDefaultState();
+      saveState();
+      closeBackupModal();
+      switchTab('overview');
+      showToast('MatchaOS reset to clean slate');
+    }
+
+    function exportICS() {
+      let lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//MatchaOS 2027//Life & Business Planner//EN',
+        'CALSCALE:GREGORIAN'
+      ];
+      state.calendarTasks.forEach(t => {
+        const cleanDate = (t.date || TODAY).replace(/-/g, '');
+        const cleanTime = ((t.time || '09:00').replace(':', '')) + '00';
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${t.id}@matchaos2027`);
+        lines.push(`DTSTAMP:${cleanDate}T${cleanTime}`);
+        lines.push(`DTSTART:${cleanDate}T${cleanTime}`);
+        lines.push(`SUMMARY:[${t.cat}] ${t.title}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MatchaOS_2027_iPad_Sync.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded .ics file — open on iPad to sync Apple Calendar!');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MatchaOS_Backup_${TODAY}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Full backup exported');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (imported && typeof imported === 'object') {
+            state = { ...createDefaultState(), ...imported };
+            saveState();
+            closeBackupModal();
+            switchTab(state.activeTab || 'overview');
+            showToast('Backup restored successfully!');
+          }
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ========================================================================
+       INITIALIZATION & DYNAMIC INPUT LISTENERS
+       ======================================================================== */
+    function renderAll() {
+      renderOverview();
+      renderBusiness();
+      renderLife();
+      renderYouTube();
+      renderCove();
+    }
+
+    window.onload = function() {
+      const dateLabel = document.getElementById('current-date-label');
+      if (dateLabel) dateLabel.textContent = TODAY;
+
+      const bizDateInput = document.getElementById('biz-date');
+      if (bizDateInput) bizDateInput.value = TODAY;
+
+      const persDateInput = document.getElementById('pers-date');
+      if (persDateInput) persDateInput.value = TODAY;
+
+      const qcType = document.getElementById('qc-type');
+      const qcAmtWrap = document.getElementById('qc-amount-wrap');
+      if (qcType && qcAmtWrap) {
+        qcType.addEventListener('change', function() {
+          const needsAmt = ['biz-expense', 'biz-income', 'personal-expense'].includes(this.value);
+          qcAmtWrap.classList.toggle('hidden', !needsAmt);
+        });
+      }
+
+      switchTab(state.activeTab || 'overview');
+    };
+  </script>
+</body>
+</html>
